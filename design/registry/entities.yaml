@@ -37,7 +37,7 @@
 #   Each entry: name, status, source, referenced_by[], attributes{}, added, revised
 
 version: 1
-last_updated: ""
+last_updated: "2026-08-23"
 
 # ─── ENTITIES ────────────────────────────────────────────────────────────────
 # Named game-world objects: enemies, NPCs, characters, factions, bosses.
@@ -106,7 +106,42 @@ items: []
 #   output_range[min, max], added
 # Optional: expression (the actual formula), notes
 
-formulas: []
+formulas:
+  - name: radial_deadzone_remap
+    status: active
+    source: design/gdd/input-system.md
+    referenced_by:
+      - design/gdd/input-system.md
+    variables:
+      - x_raw
+      - y_raw
+      - m_raw
+      - d_in
+      - d_out
+      - m_out
+    output_range: [0, 1]
+    expression: "m_raw = min(1, sqrt(x_raw^2 + y_raw^2)); m_out = clamp((m_raw - d_in) / (d_out - d_in), 0, 1)"
+    notes: "1D axes (triggers, single-axis steer) substitute m_raw = |raw|. Feeds directly into sensitivity_response_curve as v_in."
+    added: 2026-08-23
+    revised: ""
+
+  - name: sensitivity_response_curve
+    status: active
+    source: design/gdd/input-system.md
+    referenced_by:
+      - design/gdd/input-system.md
+    variables:
+      - v_in
+      - p
+      - S_look
+      - S_steer
+      - R_look_max
+      - dt
+    output_range: [-1, 1]
+    expression: "v_shaped = sign(v_in) * |v_in|^p; steer_out = clamp(v_shaped * S_steer, -1, 1)"
+    notes: "Look output (Δyaw_deg) is unbounded per-frame rotation, not clamped. Steer output is clamped [-1,1]. S_steer output feeds Vehicle Controller — cross-reference when that GDD is authored."
+    added: 2026-08-23
+    revised: ""
 
 # Example:
 #
@@ -139,7 +174,19 @@ formulas: []
 #
 # Required fields: name, status, source, referenced_by, value, unit, added
 
-constants: []
+constants:
+  - name: input_steer_sensitivity_default
+    status: active
+    source: design/gdd/input-system.md
+    referenced_by:
+      - design/gdd/input-system.md
+    value: 1.0
+    unit: sensitivity_multiplier
+    added: 2026-08-23
+    revised: ""
+    # Interacts with Vehicle Controller's grounded-feel tuning (understeer, weight).
+    # Cross-reference when vehicle-controller.md is authored so the two tuning
+    # passes don't fight each other (see input-system.md Tuning Knobs).
 
 # Example:
 #
