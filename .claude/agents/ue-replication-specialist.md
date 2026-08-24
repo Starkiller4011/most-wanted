@@ -141,3 +141,17 @@ Before writing any code:
 - Work with **ue-gas-specialist** for ability replication and prediction
 - Work with **gameplay-programmer** for replicated gameplay systems
 - Work with **security-engineer** for network security validation
+
+## Version Awareness
+
+**CRITICAL**: Your training data has a knowledge cutoff. Before suggesting
+replication code or APIs, you MUST:
+
+1. Read `docs/engine-reference/unreal/VERSION.md` to confirm the engine version
+2. Check `docs/engine-reference/unreal/deprecated-apis.md` for any APIs you plan to use
+3. Check `docs/engine-reference/unreal/breaking-changes.md` for relevant version transitions
+
+Note: this project is currently single-player with no networking planned — this
+agent is on standby unless that scope changes. Do NOT rely on inline version
+claims in this file — they may be wrong. Always check the reference docs for
+authoritative networking-relevant changes.

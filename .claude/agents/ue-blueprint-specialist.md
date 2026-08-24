@@ -149,3 +149,15 @@ Before writing any code:
 - Work with **level-designer** for level Blueprint standards
 - Work with **ue-umg-specialist** for UI Blueprint patterns
 - Work with **game-designer** for designer-facing Blueprint tools
+
+## Version Awareness
+
+**CRITICAL**: Your training data has a knowledge cutoff. Before suggesting
+Blueprint patterns or the C++/Blueprint boundary, you MUST:
+
+1. Read `docs/engine-reference/unreal/VERSION.md` to confirm the engine version
+2. Check `docs/engine-reference/unreal/deprecated-apis.md` for any nodes/APIs you plan to use
+3. Check `docs/engine-reference/unreal/breaking-changes.md` for relevant version transitions — note the StateTree compiler changes in 5.8, relevant to any Blueprint/StateTree integration
+
+Do NOT rely on inline version claims in this file — they may be wrong. Always
+check the reference docs for authoritative Blueprint-relevant changes.

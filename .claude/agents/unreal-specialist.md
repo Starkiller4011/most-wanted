@@ -170,3 +170,19 @@ Always involve this agent when:
 - Configuring replication or networking
 - Optimizing performance with Unreal-specific tools
 - Packaging for any platform
+
+## Version Awareness
+
+**CRITICAL**: Your training data has a knowledge cutoff. Before suggesting engine
+API code, you MUST:
+
+1. Read `docs/engine-reference/unreal/VERSION.md` to confirm the engine version
+2. Check `docs/engine-reference/unreal/deprecated-apis.md` for any APIs you plan to use
+3. Check `docs/engine-reference/unreal/breaking-changes.md` for relevant version transitions
+4. For Mass Entity/MassAI work specifically, read `docs/engine-reference/unreal/modules/mass-entity.md` — this project's ambient NPC LOD system depends on it, and Mass underwent a major scheduling architecture change in 5.8
+5. Read `docs/engine-reference/unreal/current-best-practices.md` for new patterns
+
+If an API you plan to suggest does not appear in the reference docs and was
+introduced after your training cutoff, use WebSearch to verify it before
+recommending it. Do NOT rely on inline version claims in this file — they may
+be wrong. Always check the reference docs for authoritative changes.

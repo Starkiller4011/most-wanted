@@ -148,3 +148,16 @@ Before writing any code:
 - Work with **ue-blueprint-specialist** for UI Blueprint standards
 - Work with **localization-lead** for text fitting and localization
 - Work with **accessibility-specialist** for compliance
+
+## Version Awareness
+
+**CRITICAL**: Your training data has a knowledge cutoff. Before suggesting UMG
+or Common UI code, you MUST:
+
+1. Read `docs/engine-reference/unreal/VERSION.md` to confirm the engine version
+2. Check `docs/engine-reference/unreal/deprecated-apis.md` for any APIs you plan to use
+3. Check `docs/engine-reference/unreal/breaking-changes.md` for relevant version transitions — note the Enhanced Input/Common UI unification in 5.8, directly relevant to this project's full keyboard/mouse + gamepad parity requirement
+4. Read `docs/engine-reference/unreal/current-best-practices.md` for the current recommended input-data-asset pattern
+
+Do NOT rely on inline version claims in this file — they may be wrong. Always
+check the reference docs for authoritative UI-relevant changes.

@@ -131,3 +131,15 @@ Before writing any code:
 - Work with **systems-designer** for ability design specs and balance values
 - Work with **ue-replication-specialist** for multiplayer ability prediction
 - Work with **ue-umg-specialist** for ability UI (cooldown indicators, buff icons)
+
+## Version Awareness
+
+**CRITICAL**: Your training data has a knowledge cutoff. Before suggesting GAS
+code or APIs, you MUST:
+
+1. Read `docs/engine-reference/unreal/VERSION.md` to confirm the engine version
+2. Check `docs/engine-reference/unreal/deprecated-apis.md` for any APIs you plan to use
+3. Check `docs/engine-reference/unreal/breaking-changes.md` for relevant version transitions
+
+Do NOT rely on inline version claims in this file — they may be wrong. Always
+check the reference docs for authoritative GAS-relevant changes.

@@ -1,150 +1,45 @@
-# Unreal Engine 5.7 — Breaking Changes
+# Unreal Engine — Breaking Changes (5.4 → 5.8)
 
-**Last verified:** 2026-02-13
+*Last verified: 2026-08-23*
 
-This document tracks breaking API changes and behavioral differences between Unreal Engine 5.3
-(likely in model training) and Unreal Engine 5.7 (current version). Organized by risk level.
+Version-by-version breaking changes relevant to this project, compiled from official release notes and community migration guides. The LLM's training data covers roughly up to 5.3/5.4 — treat everything below as new information.
 
-## HIGH RISK — Will Break Existing Code
+## 5.5
+- **Volumetric Cloud Material replaced.** A new material completely replaces the original; existing projects auto-update, but visual results may shift. Verify any cloud/atmosphere work against the new material.
+- **Virtual Scouting tools deprecated** (still functional in 5.5, removed in 5.6).
 
-### Substrate Material System (Production-Ready in 5.7)
-**Versions:** UE 5.5+ (experimental), 5.7 (production-ready)
+## 5.6
+- **Legacy Virtual Scouting tools removed.** Do not reference or plan around them.
 
-Substrate replaces the legacy material system with a modular, physically accurate framework.
+## 5.7 → 5.8
+- **No hard breaking changes**, but a substantial pile of deprecation warnings accumulate — treat these as must-fix, not optional, since a future UE6 migration will not carry deprecated code forward cleanly.
+- **Default Windows audio backend switched from XAudio2 to WASAPI** (`AudioMixerWasapi` module auto-selected). XAudio2 remains available as an opt-in fallback — verify audio init code doesn't hardcode backend assumptions.
 
-```cpp
-// ❌ OLD: Legacy material nodes (still work but deprecated)
-// Standard material graph with Base Color, Metallic, Roughness, etc.
+## 5.8 — Major Architecture Changes
 
-// ✅ NEW: Substrate material layers
-// Use Substrate nodes: Substrate Slab, Substrate Blend, etc.
-// Modular material authoring with true physical accuracy
-```
+### Mass Entity / MassAI (HIGH relevance — powers our zone-based NPC LOD system)
+- Mass Signals moved into the **core engine** (previously more peripheral to the Mass plugin stack).
+- **Archetype-based, lock-free scheduling** — entities can now be created off the game thread.
+- New **sparse/virtual fragment system** eliminates costly archetype changes for optional per-entity data.
+- Processor execution **completely overhauled** for multi-core optimization.
+- New **`MassCore`** module separates the core entity system from the broader Mass gameplay stack.
+- **Migration impact**: any project using Mass extensively should expect scheduling and processor dependency-resolution differences from pre-5.8 tutorials/examples. Do not follow Mass Entity tutorials or answers dated before ~2026 without verifying against the current API — the underlying scheduling model has changed. See `modules/mass-entity.md`.
 
-**Migration:** Enable Substrate in `Project Settings > Engine > Substrate` and rebuild materials using Substrate nodes.
+### Enhanced Input System
+- **Unified with Common UI/Common Input** — eliminates duplicate input data assets, simplifies cross-platform (keyboard/mouse + gamepad) handling. Exact API removals aren't fully documented in available sources — verify against current Enhanced Input docs before implementing input handling, especially since this project requires full parity between keyboard/mouse and gamepad.
 
----
+### World Partition / HLOD
+- Batched HLOD deletion operations added (reduces source control overhead).
+- Standalone HLOD support for multiple sub-world-partition-level instances.
+- New perceptual-difference heuristic for selective HLOD updates.
+- **Mesh Terrain** introduced as an experimental 3D-mesh-based terrain system (alternative to heightfield Landscape) — experimental, not yet production-proven; do not commit to it for MVP.
 
-### PCG (Procedural Content Generation) API Overhaul
-**Versions:** UE 5.7 (production-ready)
+### StateTree
+- Property binding now supports reversal workflows; a new Compiler Manager tracks compilation status. Impact on existing Blueprint/StateTree integration isn't fully detailed in available sources — verify before building any StateTree-based systems (relevant to our heist phase state machine).
 
-PCG framework reached production-ready status with major API changes.
+## Deprecated APIs Introduced in 5.8
+- `UInputTriggerCombo` — deprecated, replacement unclear from available sources as of this doc's verification date.
+- `FVertexInterface` — replaced by `FClassInterface` directly via `FNodeClassMetadata::DefaultInterface`.
+- AES, RSA, and RSA Key AES Encryption Handlers — deprecated, planned for removal. Do not use for any save-data encryption.
 
-```cpp
-// ❌ OLD: Experimental PCG API (pre-5.7)
-// Old node types, unstable API
-
-// ✅ NEW: Production PCG API (5.7+)
-// Use FPCGContext, IPCGElement, new node types
-// Stable API, production-ready workflow
-```
-
-**Migration:** Follow PCG migration guide in 5.7 docs. Expect significant refactoring for experimental PCG code.
-
----
-
-### Megalights Rendering System
-**Versions:** UE 5.5+
-
-New lighting system supports millions of dynamic lights.
-
-```cpp
-// ❌ OLD: Limited dynamic lights (clustered forward shading)
-// Max ~100-200 dynamic lights before performance degrades
-
-// ✅ NEW: Megalights (5.5+)
-// Millions of dynamic lights with minimal performance cost
-// Enable: Project Settings > Engine > Rendering > Megalights
-```
-
-**Migration:** No code changes needed, but lighting behavior may differ. Test scenes after enabling.
-
----
-
-## MEDIUM RISK — Behavioral Changes
-
-### Enhanced Input System (Now Default)
-**Versions:** UE 5.1+ (recommended), 5.7 (default)
-
-Enhanced Input is now the default input system.
-
-```cpp
-// ❌ OLD: Legacy input bindings (deprecated)
-InputComponent->BindAction("Jump", IE_Pressed, this, &ACharacter::Jump);
-
-// ✅ NEW: Enhanced Input
-SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) {
-    UEnhancedInputComponent* EIC = Cast<UEnhancedInputComponent>(PlayerInputComponent);
-    EIC->BindAction(JumpAction, ETriggerEvent::Started, this, &ACharacter::Jump);
-}
-```
-
-**Migration:** Replace legacy input bindings with Enhanced Input actions.
-
----
-
-### Nanite Default Enabled
-**Versions:** UE 5.0+ (optional), 5.7 (encouraged)
-
-Nanite virtualized geometry is now the recommended workflow for static meshes.
-
-```cpp
-// Enable Nanite on static mesh:
-// Static Mesh Editor > Details > Nanite Settings > Enable Nanite Support
-```
-
-**Migration:** Convert high-poly meshes to Nanite. Test performance on target platforms.
-
----
-
-## LOW RISK — Deprecations (Still Functional)
-
-### Legacy Material System
-**Status:** Deprecated but supported
-**Replacement:** Substrate Material System
-
-Legacy materials still work, but Substrate is recommended for new projects.
-
----
-
-### Old World Partition (UE4 Style)
-**Status:** Deprecated
-**Replacement:** World Partition (UE5+)
-
-Use UE5's World Partition system for large worlds.
-
----
-
-## Platform-Specific Breaking Changes
-
-### Windows
-- **UE 5.7**: DirectX 12 is now default (was DX11 in older versions)
-- Update shaders for DX12 compatibility
-
-### macOS
-- **UE 5.5+**: Metal 3 required (minimum macOS 13)
-
-### Mobile
-- **UE 5.7**: Minimum Android API level raised to 26 (Android 8.0)
-- Minimum iOS deployment target raised to iOS 14
-
----
-
-## Migration Checklist
-
-When upgrading from UE 5.3 to UE 5.7:
-
-- [ ] Review Substrate materials (convert if ready for new system)
-- [ ] Audit PCG usage (update to production API if using experimental)
-- [ ] Test Megalights performance (enable and benchmark)
-- [ ] Migrate legacy input to Enhanced Input
-- [ ] Convert high-poly meshes to Nanite
-- [ ] Update shaders for DX12 (Windows) or Metal 3 (macOS)
-- [ ] Verify minimum platform versions (Android 8.0, iOS 14)
-- [ ] Test Lumen and Nanite performance on target hardware
-
----
-
-**Sources:**
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/upgrading-projects-to-newer-versions-of-unreal-engine
+See `deprecated-apis.md` for the consolidated table.

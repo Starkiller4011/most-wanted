@@ -2,53 +2,31 @@
 
 | Field | Value |
 |-------|-------|
-| **Engine Version** | Unreal Engine 5.7 |
-| **Release Date** | November 2025 |
-| **Project Pinned** | 2026-02-13 |
-| **Last Docs Verified** | 2026-02-13 |
+| **Engine Version** | Unreal Engine 5.8 |
+| **Release Date** | ~June 2026 (State of Unreal 2026) |
+| **Project Pinned** | 2026-08-23 |
+| **Last Docs Verified** | 2026-08-23 |
 | **LLM Knowledge Cutoff** | May 2025 |
+| **Risk Level** | HIGH — version is well beyond LLM training data |
 
 ## Knowledge Gap Warning
 
-The LLM's training data likely covers Unreal Engine up to ~5.3. Versions 5.4, 5.5,
-5.6, and 5.7 introduced significant changes that the model does NOT know about.
-Always cross-reference this directory before suggesting Unreal API calls.
+The LLM's training data covers Unreal Engine up to roughly 4.3-era-equivalent for Godot terms, or approximately **UE 5.3/5.4** for Unreal. Versions 5.5 through 5.8 introduced substantial changes — most notably a major Mass Entity/MassAI architecture overhaul, Enhanced Input/Common UI unification, and multiple deprecations. Always cross-reference this directory before suggesting Unreal Engine API calls, especially for **Mass Entity/MassAI** (this project's ambient NPC LOD system depends on it), World Partition, and Enhanced Input.
 
 ## Post-Cutoff Version Timeline
 
-| Version | Release | Risk Level | Key Theme |
-|---------|---------|------------|-----------|
-| 5.4 | ~Mid 2025 | HIGH | Motion Design tools, animation improvements, PCG enhancements |
-| 5.5 | ~Sep 2025 | HIGH | Megalights (millions of lights), animation authoring, MegaCity demo |
-| 5.6 | ~Oct 2025 | MEDIUM | Performance optimizations, bug fixes |
-| 5.7 | Nov 2025 | HIGH | PCG production-ready, Substrate production-ready, AI assistant |
-
-## Major Changes from UE 5.3 to UE 5.7
-
-### Breaking Changes
-- **Substrate Material System**: New material framework (replaces legacy materials)
-- **PCG (Procedural Content Generation)**: Production-ready, major API changes
-- **Megalights**: New lighting system (millions of dynamic lights)
-- **Animation Authoring**: New rigging and animation tools
-- **AI Assistant**: In-editor AI guidance (experimental)
-
-### New Features (Post-Cutoff)
-- **Megalights**: Dynamic lighting at massive scale (millions of lights)
-- **Substrate Materials**: Production-ready modular material system
-- **PCG Framework**: Procedural world generation (production-ready in 5.7)
-- **Enhanced Virtual Production**: MetaHuman integration, deeper VP workflows
-- **Animation Improvements**: Better rigging, blending, procedural animation
-- **AI Assistant**: In-editor AI help (experimental)
-
-### Deprecated Systems
-- **Legacy Material System**: Migrate to Substrate for new projects
-- **Old PCG API**: Use new production-ready PCG API (5.7+)
+| Version | Approx. Release | Risk Level | Key Theme |
+|---------|-----------------|------------|-----------|
+| 5.4 | ~mid 2024 | LOW-MEDIUM | Near LLM cutoff; largely within training data |
+| 5.5 | ~late 2024 | MEDIUM | Volumetric Cloud material replacement; Virtual Scouting deprecation begins |
+| 5.6 | ~mid 2025 | MEDIUM-HIGH | Legacy Virtual Scouting tools removed |
+| 5.7 | ~late 2025 | HIGH | Pre-5.8 foundation changes |
+| 5.8 (pinned) | ~June 2026 | HIGH | Mass Entity/MassAI architecture overhaul, Enhanced Input + Common UI unification, MegaLights production-ready, Mesh Terrain (experimental), last planned UE5 release before UE6 |
 
 ## Verified Sources
 
-- Official docs: https://docs.unrealengine.com/5.7/
-- UE 5.7 release notes: https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes
-- What's new in 5.7: https://dev.epicgames.com/documentation/en-us/unreal-engine/whats-new
-- UE 5.7 announcement: https://www.unrealengine.com/en-US/news/unreal-engine-5-7-is-now-available
-- UE 5.5 blog: https://www.unrealengine.com/en-US/blog/unreal-engine-5-5-is-now-available
-- Migration guides: https://docs.unrealengine.com/5.7/en-US/upgrading-projects/
+- Official docs: https://dev.epicgames.com/documentation/unreal-engine
+- 5.8 Release Notes: https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-8-release-notes?lang=en-US
+- UE5 Migration Guide: https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-migration-guide
+- Mass Entity docs: https://dev.epicgames.com/documentation/en-us/unreal-engine/mass-entity-in-unreal-engine
+- Community migration guide (5.7→5.8): https://www.strayspark.studio/blog/unreal-engine-5-7-to-5-8-upgrade-guide-2026
